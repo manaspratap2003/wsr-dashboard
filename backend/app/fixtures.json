@@ -1,0 +1,107 @@
+{
+  "initialState": {
+    "period": "2026-11-06",
+    "sources": [
+      {
+        "id": "ado",
+        "name": "Azure DevOps",
+        "description": "Boards, delivery & pipelines",
+        "initials": "A",
+        "color": "blue",
+        "connected": true,
+        "url": "https://dev.azure.com/5flow",
+        "scope": "MediaBox, DragonFly"
+      }
+    ],
+    "workstreams": [
+      {
+        "id": "mb",
+        "name": "MediaBox",
+        "short": "MB",
+        "color": "purple",
+        "description": "Media workflows, platform reliability and client support.",
+        "owner": "Loi Nguyen",
+        "source": "Azure DevOps",
+        "open": 26,
+        "closed": 34,
+        "health": "On track",
+        "progress": 88
+      },
+      {
+        "id": "df",
+        "name": "DragonFly",
+        "short": "DF",
+        "color": "green",
+        "description": "Product improvements and a smoother delivery experience.",
+        "owner": "Jordan Smith",
+        "source": "Azure DevOps",
+        "open": 18,
+        "closed": 25,
+        "health": "On track",
+        "progress": 91
+      }
+    ],
+    "notes": "Delivery stayed steady this week, with 59 tickets closed. MediaBox and DragonFly remain on track. Prioritise aged client tickets.",
+    "focus": "Prioritise aged client tickets. Review delivery milestones for MediaBox and DragonFly.",
+    "resolved": [],
+    "reports": []
+  },
+  "weeklyData": [
+    {
+      "week": "Oct 2",
+      "opened": 118,
+      "closed": 104
+    },
+    {
+      "week": "Oct 9",
+      "opened": 124,
+      "closed": 112
+    },
+    {
+      "week": "Oct 16",
+      "opened": 131,
+      "closed": 120
+    },
+    {
+      "week": "Oct 23",
+      "opened": 119,
+      "closed": 116
+    },
+    {
+      "week": "Oct 30",
+      "opened": 127,
+      "closed": 118
+    },
+    {
+      "week": "Nov 6",
+      "opened": 122,
+      "closed": 121
+    }
+  ],
+  "metrics": {
+    "2026-11-06": {
+      "closed": 121,
+      "delta": 3,
+      "cycle": 86,
+      "cycleDelta": 6,
+      "regression": 87,
+      "regressionDelta": 6,
+      "incidents": 2,
+      "incidentDelta": 1,
+      "open": 117,
+      "opened": 122
+    },
+    "2026-10-30": {
+      "closed": 118,
+      "delta": 2,
+      "cycle": 92,
+      "cycleDelta": 4,
+      "regression": 81,
+      "regressionDelta": 3,
+      "incidents": 3,
+      "incidentDelta": 1,
+      "open": 116,
+      "opened": 127
+    }
+  }
+}

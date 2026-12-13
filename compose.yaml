@@ -1,0 +1,83 @@
+name: wsr-dashboard
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-wsr}
+      POSTGRES_USER: ${POSTGRES_USER:-wsr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python3 scripts/setup.py first}
+    ports:
+      - '127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432'
+    volumes:
+      - wsr-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    logging:
+      driver: json-file
+      options: {max-size: '10m', max-file: '3'}
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: '5432'
+      STORAGE_PATH: /app/backend/storage
+      FORWARDED_ALLOW_IPS: ${API_PROXY_IP:-172.31.249.10}
+    networks: [default, api_proxy]
+    ports:
+      - '127.0.0.1:${BACKEND_PORT:-8000}:8000'
+    volumes:
+      - wsr-reports:/app/backend/storage
+    depends_on:
+      db: {condition: service_healthy}
+    stop_grace_period: 110s
+    logging:
+      driver: json-file
+      options: {max-size: '10m', max-file: '3'}
+  backend-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    env_file: .env
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: '5432'
+    depends_on:
+      db: {condition: service_healthy}
+  frontend:
+    networks:
+      api_proxy:
+        ipv4_address: ${API_PROXY_IP:-172.31.249.10}
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-http://backend:8000}
+      API_PROXY_TIMEOUT: ${API_PROXY_TIMEOUT:-660}
+      NGINX_ENVSUBST_FILTER: '^(API_UPSTREAM|API_PROXY_TIMEOUT)$$'
+    ports:
+      - '127.0.0.1:${FRONTEND_PORT:-7777}:8080'
+    depends_on:
+      backend: {condition: service_healthy}
+    logging:
+      driver: json-file
+      options: {max-size: '10m', max-file: '3'}
+networks:
+  api_proxy:
+    ipam:
+      config:
+        - subnet: ${API_PROXY_SUBNET:-172.31.249.0/24}
+volumes:
+  wsr-postgres:
+  wsr-reports:

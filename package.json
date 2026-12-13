@@ -1,0 +1,17 @@
+{
+  "name": "5flow-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "5Flow weekly reporting with React, FastAPI and PostgreSQL",
+  "scripts": {
+    "start": "./scripts/dev.sh",
+    "dev": "./scripts/dev.sh",
+    "build": "npm --prefix frontend run build",
+    "test:backend": "docker compose run --build --rm backend-tests pytest -q",
+    "status": "docker compose ps",
+    "stop": "docker compose down"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
